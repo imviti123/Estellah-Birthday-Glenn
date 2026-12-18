@@ -9,12 +9,12 @@ function BirthdayExperience(){
    if(document.getElementById('birthday-experience-runtime')) return;
    const script=document.createElement('script');
    script.id='birthday-experience-runtime';
-   script.src='/experience.js';
+   script.src=import.meta.env.BASE_URL+'experience.js';
    document.body.append(script);
  },[]);
  return <div ref={host} style={{display:'contents'}} dangerouslySetInnerHTML={{__html:markup}}/>;
 }
 const rootRoute=createRootRoute({component:Outlet});
 const indexRoute=createRoute({getParentRoute:()=>rootRoute,path:'/',component:BirthdayExperience});
-const router=createRouter({routeTree:rootRoute.addChildren([indexRoute])});
+const router=createRouter({routeTree:rootRoute.addChildren([indexRoute]),basepath:import.meta.env.BASE_URL});
 createRoot(document.getElementById('root')).render(<RouterProvider router={router}/>);
